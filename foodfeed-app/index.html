@@ -123,11 +123,33 @@
      strips the page chrome, so each screen can be captured on transparency.
      !important is what lets these beat the wrapper's inline styles. */
   html.ffexport,body.ffexport{background:transparent!important}
-  body.ffexport #devjump{display:none!important}
+  body.ffexport #devjump,body.ffexport #devlock,body.ffexport #devask{display:none!important}
   body.ffexport .ffpage{background:transparent!important;padding:0 3px!important;min-height:0!important}
 </style>
 </helmet>
-    <div id="devjump" style="position:fixed;top:0;left:0;bottom:0;z-index:99999;width:108px;display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:10px 9px 16px;background:rgba(14,11,10,.94);backdrop-filter:blur(10px);font-family:'Poppins',sans-serif;overflow-y:auto"><span style="color:#A89F98;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 2px 4px">Design system</span><button onclick="{{ toggleComponents }}" style="{{ compToggleStyle }}">Components</button><span style="color:#6E655F;font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:10px 2px 3px">Jump to</span><sc-for list="{{ jumpGroups }}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:4px"><span style="{{ g.titleStyle }}">{{ g.title }}</span><sc-for list="{{ g.items }}" as="b" hint-placeholder-count="4"><button onclick="{{ b.onGo }}" style="{{ b.style }}">{{ b.label }}</button></sc-for></div></sc-for></div>
+    <!-- The dev rail is behind a lock so the prototype can be shown to
+         someone without the design-system chrome in the way. Client-side
+         only: it hides the rail, it does not protect anything. -->
+    <sc-if value="{{ devLocked }}" hint-placeholder-val="{{ true }}">
+    <button id="devlock" onclick="{{ openDevAsk }}" aria-label="Unlock the design system rail" style="position:fixed;top:14px;left:14px;z-index:99999;width:40px;height:40px;padding:0;border:1px solid #57504A;border-radius:12px;background:rgba(14,11,10,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.7)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2.5"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg></button>
+    <sc-if value="{{ devAsk }}" hint-placeholder-val="{{ true }}">
+    <div id="devask" style="position:fixed;top:14px;left:62px;z-index:99999;width:214px;padding:12px;border:1px solid #57504A;border-radius:14px;background:rgba(14,11,10,.96);backdrop-filter:blur(10px);box-shadow:0 14px 34px -14px rgba(0,0,0,.8);font-family:'Poppins',sans-serif">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+        <span style="color:#A89F98;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">Design system</span>
+        <button onclick="{{ closeDevAsk }}" aria-label="Close" style="width:20px;height:20px;padding:0;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A817B" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </div>
+      <input value="{{ devPass }}" oninput="{{ onDevPass }}" onkeydown="{{ onDevPassKey }}" type="password" autocomplete="off" placeholder="Password" aria-label="Design system password" style="width:100%;height:34px;border:1px solid {{ devAskBorder }};border-radius:9px;background:#241F1C;padding:0 10px;font-size:13px;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;color:#FFFFFF;outline:none">
+      <sc-if value="{{ devErr }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:7px;font-size:11px;font-weight:600;color:#F2A9A0;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif">That is not the password.</div>
+      </sc-if>
+      <button onclick="{{ submitDevPass }}" style="width:100%;margin-top:9px;height:32px;border:1px solid #FFFFFF;border-radius:9px;background:#FFFFFF;color:#14100D;font-size:12px;font-weight:700;cursor:pointer">Unlock</button>
+    </div>
+    </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ devUnlocked }}" hint-placeholder-val="{{ true }}">
+    <div id="devjump" style="position:fixed;top:0;left:0;bottom:0;z-index:99999;width:108px;display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:10px 9px 16px;background:rgba(14,11,10,.94);backdrop-filter:blur(10px);font-family:'Poppins',sans-serif;overflow-y:auto"><span style="color:#A89F98;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 2px 4px">Design system</span><button onclick="{{ toggleComponents }}" style="{{ compToggleStyle }}">Components</button><span style="color:#6E655F;font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:10px 2px 3px">Jump to</span><sc-for list="{{ jumpGroups }}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:4px"><span style="{{ g.titleStyle }}">{{ g.title }}</span><sc-for list="{{ g.items }}" as="b" hint-placeholder-count="4"><button onclick="{{ b.onGo }}" style="{{ b.style }}">{{ b.label }}</button></sc-for></div></sc-for><button onclick="{{ lockDev }}" style="margin-top:10px;width:100%;text-align:left;border-radius:7px;padding:6px 9px;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;background:#3A3532;color:#FFFFFF;border:1px solid #57504A">Lock rail</button></div>
+    </sc-if>
 
     <!-- COMPONENT REPO — the atomic-design map, opened from the dev rail -->
     <sc-if value="{{ showComponents }}" hint-placeholder-val="{{ true }}">
@@ -1572,6 +1594,11 @@ class Component extends DCLogic {
     showTabPicker: false,
     // The component repo in the dev rail. Closed until asked for.
     showComponents: false,
+    // The dev rail itself is locked until the password is typed in.
+    devUnlocked: false,
+    devAsk: false,
+    devPass: '',
+    devErr: false,
     cuisinesOpen: false,
     detailTab: 'Ingredients',
     currentId: 'shrimp',
@@ -3795,7 +3822,12 @@ class Component extends DCLogic {
   revealTab(idx) {
     const strip = document.querySelector('[data-feed-tabs]');
     const btn = strip && strip.querySelectorAll('button')[idx];
-    if (btn) btn.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+    if (!btn) return;
+    // Scroll the strip itself, not scrollIntoView: that also scrolls every
+    // ancestor, and near the last chips it would drag the phone frame sideways
+    // onto the parked profile menu rail.
+    const left = btn.offsetLeft - strip.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior:'smooth' });
   }
 
   glideTo(idx) {
@@ -3813,6 +3845,16 @@ class Component extends DCLogic {
     this.glideTo(to);
     this.revealTab(to);
     this.setState({ feedTab: label });
+  }
+
+  DEV_PASS = 'Cook123';
+
+  submitDevPass() {
+    if (this.state.devPass === this.DEV_PASS) {
+      this.setState({ devUnlocked: true, devAsk: false, devPass: '', devErr: false });
+    } else {
+      this.setState({ devErr: true });
+    }
   }
 
   // Lets a capture script open one screen directly and drop the page chrome:
@@ -4198,6 +4240,22 @@ class Component extends DCLogic {
         }),
       })),
 
+      // ---- dev rail lock -------------------------------------------------
+      // Keeps the design-system chrome out of a walkthrough. It is a latch on
+      // the prototype, not a secret: the password is right here in the source.
+      devUnlocked: s.devUnlocked,
+      devLocked: !s.devUnlocked,
+      devAsk: s.devAsk,
+      devPass: s.devPass,
+      devErr: s.devErr,
+      devAskBorder: s.devErr ? '#B4524A' : '#57504A',
+      openDevAsk: () => this.setState({ devAsk: !s.devAsk, devPass: '', devErr: false }),
+      closeDevAsk: () => this.setState({ devAsk: false, devPass: '', devErr: false }),
+      onDevPass: (e) => this.setState({ devPass: e.target.value, devErr: false }),
+      onDevPassKey: (e) => { if (e.key === 'Enter') this.submitDevPass(); },
+      submitDevPass: () => this.submitDevPass(),
+      lockDev: () => this.setState({ devUnlocked: false, showComponents: false, devAsk: false, devPass: '' }),
+
       // ---- component repo ------------------------------------------------
       showComponents: s.showComponents,
       toggleComponents: () => this.setState({ showComponents: !s.showComponents }),
@@ -4262,8 +4320,10 @@ class Component extends DCLogic {
         // nothing to click through to once it has faded out
         pointerEvents: s.profileMenuOpen ? 'auto' : 'none' },
       railPanelStyle: { position:'absolute', top:0, right:0, bottom:0, zIndex:56, width:'300px',
-        background:'#fff', boxShadow:'-20px 0 48px -24px rgba(60,30,20,.6)', display:'flex',
-        flexDirection:'column',
+        background:'#fff', display:'flex', flexDirection:'column',
+        // The shadow points left, so a parked rail would still smear grey down
+        // the right edge of the screen. It only exists while the rail is out.
+        boxShadow: s.profileMenuOpen ? '-20px 0 48px -24px rgba(60,30,20,.6)' : 'none',
         // parked just past the right edge; the frame clips it, so it cannot be reached
         transform: s.profileMenuOpen ? 'none' : 'translateX(100%)' },
       toggleProfileMenu: () => this.setState({ profileMenuOpen: !s.profileMenuOpen }),
